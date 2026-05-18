@@ -1,0 +1,188 @@
+<header class="app-header">
+    <div class="header-spacer"></div>
+    <h1 class="app-logo-text">CHOCSHOP</h1>
+    <button class="login-btn-circle" onclick="changePage('page-login', document.getElementById('nav-login'))"></button>
+</header>
+
+<!-- 1: INÍCIO -->
+<main id="page-home" class="page active">
+    <div style="text-align: center; margin-top: 15px;">
+        <h2 style="color: var(--brand-chocolate); margin-bottom: 5px;">Olá, Bem-vindo!</h2>
+        <p style="margin-top: 0;">Sente o derreter em cada gole.</p>
+
+        <div style="background: white; padding: 25px; border-radius: 20px; margin-top: 20px; border: 1px solid #eee;">
+            <p style="font-weight: 600;">Destaque do Dia 🍫</p>
+            <p style="font-size: 0.9rem; color: #666;">Aproveita o melhor chocolate quente na tua App!</p>
+        </div>
+    </div>
+</main>
+
+<!-- 2: PERFIL / LOGIN -->
+<main id="page-login" class="page">
+    <div style="background: white; padding: 20px 20px; border-radius: 25px; text-align: center;">
+        <h2 style="color: var(--brand-chocolate); margin-top: 0;">Área de Cliente</h2>
+        <input type="email" id="userEmail" class="input-rect" placeholder="Email" onclick="this.value='Naosei@gmail.com'">
+        <input type="password" id="userPass" class="input-rect" placeholder="Palavra-passe" onclick="this.value='naosei123'">
+        <button class="btn-action" style="width: 100%;" onclick="handleLogin()">ENTRAR</button>
+        <p onclick="handleRecovery()" style="margin-top: 15px; color: #8A542C; font-size: 0.8rem; font-weight: 600; cursor: pointer;">Recuperar acesso</p>
+        <p onclick="handleLogout()" style="margin-top: 10px; color: #8A542C; font-size: 0.8rem; font-weight: 600; cursor: pointer;">Terminar sessão</p>
+    </div>
+</main>
+
+<!-- 3: MENU -->
+<main id="page-menu" class="page">
+    <h2 style="text-align: center; color: var(--brand-chocolate); margin-top: 0;">O Nosso Menu</h2>
+    <div class="card">
+        <div style="display:flex; align-items:center;"><div class="cup-visual-container large-cup"><div class="straw"></div><div class="dome-lid"></div><div class="cup-rim"></div><div class="takeaway-cup"><div class="liquid-chocolate"></div></div></div><h3 style="margin:0; font-size: 1rem;">Copo Grande</h3></div>
+        <div style="display:flex; align-items:center; gap:10px;"><span style="font-weight:700;">3.50€</span><button class="add-btn" onclick="addToCart('Copo Grande', 3.50)">🛒</button></div>
+    </div>
+    <div class="card">
+        <div style="display:flex; align-items:center;"><div class="cup-visual-container medium-cup"><div class="straw"></div><div class="dome-lid"></div><div class="cup-rim"></div><div class="takeaway-cup"><div class="liquid-chocolate"></div></div></div><h3 style="margin:0; font-size: 1rem;">Copo Médio</h3></div>
+        <div style="display:flex; align-items:center; gap:10px;"><span style="font-weight:700;">2.00€</span><button class="add-btn" onclick="addToCart('Copo Médio', 2.00)">🛒</button></div>
+    </div>
+    <div class="card">
+        <div style="display:flex; align-items:center;"><div class="crepe-visual"></div><h3 style="margin:0; font-size: 1rem;">Crepe Chocolate</h3></div>
+        <div style="display:flex; align-items:center; gap:10px;"><span style="font-weight:700;">5.50€</span><button class="add-btn" onclick="addToCart('Crepe Chocolate', 5.50)">🛒</button></div>
+    </div>
+</main>
+
+<!-- 4: CARRINHO -->
+<main id="page-cart" class="page">
+    <h2 style="text-align: center; color: var(--brand-chocolate);">O Teu Carrinho</h2>
+    <div id="cart-list"></div>
+    <div id="cart-container" style="display: none;">
+        <div class="total-box" style="text-align: right; padding: 10px; font-weight: bold;">Total: <span id="cart-total-val">0.00</span>€</div>
+        <button class="btn-action" style="width: 100%;" onclick="changePage('page-data', document.getElementById('nav-data'))">FINALIZAR PEDIDO</button>
+    </div>
+    <div id="cart-empty" style="text-align: center; margin-top: 40px;"><p>O carrinho está vazio.</p></div>
+</main>
+
+<!-- 5: DADOS -->
+<main id="page-data" class="page">
+    <h2 style="text-align: center; color: var(--brand-chocolate);">Teus Dados</h2>
+    <div style="background: white; padding: 25px; border-radius: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+        <input type="text" id="finalName" class="input-rect" placeholder="Nome Completo" onclick="this.value='Joaquim Silva'">
+        <input type="text" id="finalAddr" class="input-rect" placeholder="Morada de Entrega" onclick="this.value='São Manuel'">
+        <input type="number" id="finalPhone" class="input-rect" placeholder="Telemóvel" onclick="this.value='911222333'">
+        <button class="btn-action" style="width: 100%; margin-top: 10px;" onclick="changePage('page-payment', document.getElementById('nav-pay'))">IR PARA O PAGAMENTO</button>
+    </div>
+</main>
+
+<!-- 6: PAGAMENTO -->
+<main id="page-payment" class="page">
+    <h2 style="text-align: center; color: var(--brand-chocolate);">Pagamento</h2>
+    <div class="payment-card" onclick="selectPay(this, 'Multibanco')">Multibanco</div>
+    <div class="payment-card" onclick="selectPay(this, 'MB WAY')">MB WAY</div>
+    <div class="payment-card" onclick="selectPay(this, 'Cartão de Crédito')">Cartão de Crédito</div>
+    <button id="f-btn" class="btn-action" style="margin-top: 30px; width: 100%; opacity: 0.5;" onclick="processPayment()">CONFIRMAR PAGAMENTO</button>
+</main>
+
+<nav class="bottom-nav">
+    <button id="nav-home" class="nav-item active" onclick="changePage('page-home', this)"><span class="nav-icon">🏠</span>Início</button>
+    <button id="nav-login" class="nav-item" onclick="changePage('page-login', this)"><span class="nav-icon">👤</span>Perfil</button>
+    <button id="nav-menu" class="nav-item" onclick="changePage('page-menu', this)"><span class="nav-icon">🥞</span>Menu</button>
+    <button id="nav-cart" class="nav-item" onclick="changePage('page-cart', this)"><span id="badge" class="cart-badge">0</span><span class="nav-icon">🛒</span>Carrinho</button>
+    <button id="nav-data" class="nav-item" onclick="changePage('page-data', this)"><span class="nav-icon">📋</span>Dados</button>
+    <button id="nav-pay" class="nav-item" onclick="changePage('page-payment', this)"><span class="nav-icon">💳</span>Pagar</button>
+</nav>
+
+<script>
+    let cart = [];
+
+    function changePage(id, el) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        if(el) { 
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active')); 
+            el.classList.add('active'); 
+        }
+    }
+
+    function handleLogin() {
+        const email = document.getElementById('userEmail').value;
+        if(email === "Naosei@gmail.com") {
+            document.getElementById('finalName').value = "Joaquim Silva";
+            document.getElementById('finalPhone').value = "911222333";
+            alert("Olá Joaquim! Redirecionando para o menu.");
+            changePage('page-menu', document.getElementById('nav-menu'));
+        } else { alert("Utilizador não encontrado."); }
+    }
+
+    function handleRecovery() {
+        const email = document.getElementById('userEmail').value;
+        if (email.trim() === "" || !email.includes("@")) {
+            alert("Por favor, introduza um email válido primeiro.");
+        } else {
+            alert("Link de recuperação enviado para: " + email);
+        }
+    }
+
+    function handleLogout() {
+        document.getElementById('userEmail').value = "";
+        document.getElementById('userPass').value = "";
+        alert("Sessão terminada!");
+        changePage('page-home', document.getElementById('nav-home'));
+    }
+
+    function addToCart(nome, preco) {
+        cart.push({ nome, preco });
+        updateBadge();
+        renderCart();
+        alert(nome + " adicionado!");
+    }
+
+    function updateBadge() {
+        const b = document.getElementById('badge');
+        b.innerText = cart.length;
+        b.style.display = cart.length > 0 ? 'flex' : 'none';
+    }
+
+    function renderCart() {
+        const list = document.getElementById('cart-list');
+        if (cart.length > 0) {
+            document.getElementById('cart-empty').style.display = 'none';
+            document.getElementById('cart-container').style.display = 'block';
+            list.innerHTML = ""; let t = 0;
+            cart.forEach((i, idx) => { 
+                t += i.preco; 
+                list.innerHTML += `<div class="cart-item-card"><div><span>${i.nome}</span><br><strong>${i.preco.toFixed(2)}€</strong></div><button class="delete-btn" onclick="deleteItem(${idx})">Eliminar</button></div>`; 
+            });
+            document.getElementById('cart-total-val').innerText = t.toFixed(2);
+        } else { 
+            document.getElementById('cart-empty').style.display = 'block'; 
+            document.getElementById('cart-container').style.display = 'none'; 
+        }
+    }
+
+    function deleteItem(idx) {
+        cart.splice(idx, 1);
+        updateBadge();
+        renderCart();
+    }
+
+    function selectPay(el, m) {
+        document.querySelectorAll('.payment-card').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected'); 
+        document.getElementById('f-btn').style.opacity = "1";
+    }
+
+    function processPayment() {
+        const btn = document.getElementById('f-btn');
+        if (btn.style.opacity < 1) {
+            alert("Por favor, selecione um método de pagamento.");
+            return;
+        }
+        btn.innerText = "A PROCESSAR...";
+        btn.disabled = true;
+        setTimeout(() => {
+            alert("Pagamento concluído com sucesso! ChocShop agradece a sua preferência. 🍫");
+            cart = [];
+            updateBadge();
+            renderCart();
+            btn.innerText = "CONFIRMAR PAGAMENTO";
+            btn.disabled = false;
+            btn.style.opacity = "0.5";
+            changePage('page-home', document.getElementById('nav-home'));
+        }, 2000);
+    }
+</script>
